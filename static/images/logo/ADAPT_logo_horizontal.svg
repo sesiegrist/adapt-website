@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240"><rect width="900" height="240" fill="white"/><defs><linearGradient id="gh" gradientUnits="userSpaceOnUse" x1="248" y1="0" x2="645" y2="0"><stop offset="0%" stop-color="#C9DE45"/><stop offset="35%" stop-color="#B7D93E"/><stop offset="65%" stop-color="#9CC93C"/><stop offset="84%" stop-color="#6FAE2F"/><stop offset="100%" stop-color="#4E8A22"/></linearGradient></defs><defs><radialGradient id="rg98" cx="42%" cy="40%" r="62%"><stop offset="0%" stop-color="#FFF27A"/><stop offset="38%" stop-color="#B9DA3E"/><stop offset="100%" stop-color="#6FAE2F"/></radialGradient></defs><circle cx="118" cy="118" r="78" fill="url(#rg98)"/>
+<circle cx="118" cy="118" r="51.5" fill="none" stroke="white" stroke-opacity="0.35" stroke-width="3.5"/>
+<circle cx="118" cy="118" r="25.7" fill="none" stroke="white" stroke-opacity="0.35" stroke-width="3.5"/>
+<path d="M62.5,197.2 A96.7,96.7 0 1 1 173.5,197.2" fill="none" stroke="#23302B" stroke-width="7.8" stroke-linecap="round"/>
+<polygon points="151.8,212.4 164.1,183.8 182.9,210.6" fill="#23302B"/>
+<text x="248" y="140" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="104" letter-spacing="10" fill="url(#gh)">ADAPT</text>
+<text x="252" y="176" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" letter-spacing="3.2" fill="#2F5D3A">ADAPTIVE LIFE SCIENCES</text>
+<text x="252" y="200" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" letter-spacing="3.2" fill="#2F5D3A">UNIVERSITY OF VIRGINIA</text></svg>

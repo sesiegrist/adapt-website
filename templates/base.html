@@ -5,20 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% if page.title %}{{ page.title }} · {% elif section.title and section.path != "/" %}{{ section.title }} · {% endif %}{{ config.title }}{% endblock %}</title>
   <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}">
-  {% if config.extra.coming_soon %}<meta name="robots" content="noindex">{% endif %}
+  {%- set holding = config.extra.coming_soon and config.mode != "serve" -%}
+  {% if holding or config.extra.draft_banner %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="{{ config.title }}">
+  <meta property="og:description" content="{{ config.description }}">
+  <meta property="og:image" content="{{ config.base_url }}/images/logo/adapt-og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) | replace(from=config.base_url, to='') }}">
   <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml', trailing_slash=false) | replace(from=config.base_url, to='') }}">
 </head>
 <body>
-  {% if config.extra.coming_soon %}
+  {% if holding %}
   <main class="container holding-wrap">{% include "partials/coming-soon.html" %}</main>
   {% include "partials/footer.html" %}
   {% else %}
+  {% if config.extra.draft_banner %}<div class="draft-bar">Draft. Not yet public. Photographs and text to come.</div>{% endif %}
   {% include "partials/header.html" %}
   <main class="container">
     {% block content %}{% endblock %}
   </main>
   {% include "partials/footer.html" %}
+  {% endif %}
+  {% if config.mode == "serve" %}
+  <div class="scheme-bar" aria-hidden="true"><span>Colour scheme</span>
+    <button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="4">4</button>
+  </div>
+  <script>
+  (function(){var k='adapt-theme',h=document.documentElement,bar=document.querySelector('.scheme-bar');
+   function set(t){if(t==='4'){h.removeAttribute('data-theme')}else{h.setAttribute('data-theme',t)}localStorage.setItem(k,t);
+     bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)})}
+   set(localStorage.getItem(k)||'4');
+   bar.addEventListener('click',function(e){if(e.target.dataset.t)set(e.target.dataset.t)});})();
+  </script>
   {% endif %}
 </body>
 </html>
