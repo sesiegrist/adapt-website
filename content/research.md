@@ -1,8 +1,14 @@
 +++
-title = "Research"
+title = "Research interests"
 description = "Four themes, one question: how does life respond to a changing world?"
 template = "page.html"
+
+[extra]
+figure = "/images/research/adapt-model.png"
+figure_alt = "The ADAPT model: nested biological scales from molecules to ecosystems, shaped by environmental influences. A system in dynamic stability can be pushed into dysregulation and then either restored or collapse."
 +++
+
+Living systems respond constantly to changes in their environment. These responses begin in molecules and cells, but their consequences reach organisms, populations and whole ecosystems. Understanding how these processes are integrated across biological scales is essential to explaining how living systems develop, maintain function and recover from stress. ADAPT asks how biological systems respond to changes in environmental conditions, why some remain resilient while others decline, and what determines their capacity to recover.
 
 ## Biological systems under pressure
 
@@ -14,8 +20,8 @@ The genetic, epigenetic and biochemical mechanisms that allow organisms to adjus
 
 ## Behavioral flexibility and decision making
 
-How neural circuits, social interactions and ecological networks shape the behaviors organisms use to meet environmental change, and how those behaviors in turn shape communities.
+How neural circuits, social interactions and ecological networks shape the behaviors organisms use to meet changing environmental conditions, and how those behaviors in turn shape communities.
 
 ## Resilience of biological systems
 
-How organisms and ecosystems maintain function and recover from disturbance, and where the thresholds lie at which resilience gives way.
+How organisms and ecosystems maintain function and recover from stress, and where the thresholds lie at which resilience gives way.

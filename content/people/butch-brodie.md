@@ -1,6 +1,6 @@
 +++
 title = "Butch Brodie"
-weight = 1
+weight = 3
 
 [extra]
 group = "Steering Committee"

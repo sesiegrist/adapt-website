@@ -1,6 +1,6 @@
 +++
 title = "Howard Epstein"
-weight = 3
+weight = 5
 
 [extra]
 group = "Steering Committee"

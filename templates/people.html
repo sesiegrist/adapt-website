@@ -1,20 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="page-head"><h1>{{ section.title }}</h1><div class="prose">{{ section.content | safe }}</div></section>
-{% for g in section.extra.groups %}
-  {% set members = section.pages | filter(attribute="extra.group", value=g) %}
-  {% if members | length > 0 %}
-  <h2 class="group-head">{{ g }}</h2>
-  <div class="people-grid">
-    {% for p in members %}
-    <a class="person-card" href="{{ p.path }}">
-      {% if p.extra.photo %}<img src="{{ get_url(path=p.extra.photo) | replace(from=config.base_url, to='') }}" alt="{{ p.title }}" loading="lazy" decoding="async">
-      {% else %}<div class="ph ph-person"><span>{{ p.extra.initials | default(value="") }}</span></div>{% endif %}
-      <h3>{{ p.title }}</h3>
-      {% if p.extra.department %}<span class="dept">{{ p.extra.department }}</span>{% endif %}
-    </a>
-    {% endfor %}
-  </div>
-  {% endif %}
-{% endfor %}
+<div class="people-grid">
+  {% for p in section.pages %}
+  <a class="person-card" href="{{ p.path }}">
+    {% if p.extra.photo %}<img src="{{ get_url(path=p.extra.photo) | replace(from=config.base_url, to='') }}" alt="{{ p.title }}" loading="lazy" decoding="async">
+    {% else %}<div class="ph ph-person"><span>{{ p.extra.initials | default(value="") }}</span></div>{% endif %}
+    <h3>{{ p.title }}</h3>
+    {% if p.extra.department %}<span class="dept">{{ p.extra.department }}</span>{% endif %}
+  </a>
+  {% endfor %}
+</div>
 {% endblock %}

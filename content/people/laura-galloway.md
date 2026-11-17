@@ -1,6 +1,6 @@
 +++
 title = "Laura Galloway"
-weight = 4
+weight = 6
 
 [extra]
 group = "Steering Committee"

@@ -1,6 +1,6 @@
 +++
 title = "Jessica Connelly"
-weight = 2
+weight = 4
 
 [extra]
 group = "Steering Committee"

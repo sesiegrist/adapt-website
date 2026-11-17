@@ -8,3 +8,5 @@ page_template = "person.html"
 # Groups are shown in this order; each person sets extra.group to one of these.
 groups = ["Steering Committee", "Advisory Board", "Fellows"]
 +++
+
+Faculty affiliated with ADAPT.

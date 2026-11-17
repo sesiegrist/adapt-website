@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
-<article class="prose">
+<article class="prose{% if page.extra.figure %} prose-figure{% endif %}">
+  {% if page.extra.figure %}<img class="page-figure" src="{{ page.extra.figure }}" alt="{{ page.extra.figure_alt | default(value='') }}" width="1600" height="1042">{% endif %}
   {% if page.ancestors | length > 1 %}{% set parent = get_section(path=page.ancestors | last) %}<p class="breadcrumb"><a href="{{ parent.path }}">← {{ parent.title }}</a></p>{% endif %}
   <h1>{{ page.title }}</h1>
   {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
-  {% if page.extra.faculty %}<p class="muted"><strong>Faculty:</strong> {{ page.extra.faculty }}</p>{% endif %}
+  {% if page.extra.lead %}<p class="muted"><strong>Project lead:</strong> {{ page.extra.lead }}</p>{% endif %}
   {{ page.content | safe }}
 </article>
 {% endblock %}

@@ -30,15 +30,19 @@
   {% include "partials/footer.html" %}
   {% endif %}
   {% if config.mode == "serve" %}
-  <div class="scheme-bar" aria-hidden="true"><span>Colour scheme</span>
-    <button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="4">4</button>
+  <div class="scheme-bar" aria-hidden="true">
+    <div class="row" id="title-row"><span>Title colour</span><button data-c="#2F5D3A" title="Forest green #2F5D3A"><i class="sw" style="background:#2F5D3A"></i>A</button><button data-c="#4E8A22" title="Logo green (the T) #4E8A22"><i class="sw" style="background:#4E8A22"></i>B</button><button data-c="#2E5F7E" title="Slate blue #2E5F7E"><i class="sw" style="background:#2E5F7E"></i>C</button><button data-c="#85610A" title="Bronze #85610A"><i class="sw" style="background:#85610A"></i>D</button><button data-c="#9A4A1F" title="Rust #9A4A1F"><i class="sw" style="background:#9A4A1F"></i>E</button></div>
+    <div class="row" id="scheme-row"><span>Colour scheme</span><button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="4">4</button></div>
   </div>
   <script>
-  (function(){var k='adapt-theme',h=document.documentElement,bar=document.querySelector('.scheme-bar');
-   function set(t){if(t==='4'){h.removeAttribute('data-theme')}else{h.setAttribute('data-theme',t)}localStorage.setItem(k,t);
-     bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)})}
-   set(localStorage.getItem(k)||'4');
-   bar.addEventListener('click',function(e){if(e.target.dataset.t)set(e.target.dataset.t)});})();
+  (function(){var h=document.documentElement,sr=document.getElementById('scheme-row'),tr=document.getElementById('title-row');
+   function setT(t){if(t==='4'){h.removeAttribute('data-theme')}else{h.setAttribute('data-theme',t)}localStorage.setItem('adapt-theme',t);
+     sr.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)})}
+   function setC(c){h.style.setProperty('--title',c);localStorage.setItem('adapt-title',c);
+     tr.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.c===c)})}
+   setT(localStorage.getItem('adapt-theme')||'4');setC(localStorage.getItem('adapt-title')||'#2F5D3A');
+   sr.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setT(b.dataset.t)});
+   tr.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setC(b.dataset.c)});})();
   </script>
   {% endif %}
 </body>

@@ -1,6 +1,6 @@
 +++
 title = "Sarah Siegrist"
-weight = 5
+weight = 8
 
 [extra]
 group = "Steering Committee"

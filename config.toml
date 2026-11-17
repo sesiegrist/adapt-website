@@ -25,6 +25,11 @@ external_links_target_blank = true
 coming_soon = false
 # Set to false at launch. While true, every page carries a draft bar and stays unindexed.
 draft_banner = true
+# Home page photograph. PLACEHOLDER for display only: "Autumn along the Frazer tundra (51124484871)", USFWSAlaska, public domain, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Autumn_along_the_Frazer_tundra_(51124484871).jpg).
+# Replace with an ADAPT photograph before launch.
+hero_image = "/images/hero-placeholder.jpg"
+# The three opportunities shown on the home page, in this order (file names in content/opportunities, without .md).
+home_opportunities = ["seed", "stimulus", "postdoctoral"]
 # Main navigation (order matters)
 menu = [
   { name = "Overview",      url = "/" },
@@ -39,3 +44,42 @@ subtitle = "Adaptive life sciences at the University of Virginia"
 school = "College of Arts and Sciences"
 institution = "University of Virginia"
 email = ""
+
+# Home page rotating photographs, shown in this order. ALL ARE PLACEHOLDERS for display only.
+# Replace each with an ADAPT photograph before launch. To add or remove a slide, add or delete a block.
+
+[[extra.slides]]
+image = "/images/slides/wetland.jpg"
+caption = "An ecosystem: tundra wetland in autumn, Alaska"
+credit = "U.S. Fish and Wildlife Service, public domain"
+source = "https://commons.wikimedia.org/wiki/File:Autumn_along_the_Frazer_tundra_(51124484871).jpg"
+
+[[extra.slides]]
+image = "/images/slides/cells.jpg"
+caption = "Cells: ovaries of the fruit fly Drosophila under the microscope"
+credit = "Saheli Roy, CC BY-SA 4.0, cropped"
+source = "https://commons.wikimedia.org/wiki/File:Flowers_from_a_fever_dream,_or_a_fly%E2%80%99s_bursting_ovaries%3F.jpg"
+
+[[extra.slides]]
+image = "/images/slides/beetle.jpg"
+caption = "A social animal: the forked fungus beetle, Bolitotherus cornutus"
+credit = "Ken-ichi Ueda, CC BY 4.0, cropped"
+source = "https://commons.wikimedia.org/wiki/File:Bolitotherus_cornutus_horned_fungus_beetle.jpg"
+
+[[extra.slides]]
+image = "/images/slides/vole.jpg"
+caption = "A pair bond: prairie voles, Microtus ochrogaster"
+credit = "Nastacia Goodwin, CC BY-SA 4.0, background extended"
+source = "https://commons.wikimedia.org/wiki/File:Prairie_Vole_Nastacia_Goodwin_CC_BY-SA.png"
+
+[[extra.slides]]
+image = "/images/slides/flower.jpg"
+caption = "A plant: American bellflower, Campanula americana"
+credit = "aspidoscelis, CC0, cropped"
+source = "https://commons.wikimedia.org/wiki/File:Campanula_americana.jpg"
+
+[[extra.slides]]
+image = "/images/slides/oak.jpg"
+caption = "A forest: looking up into a white oak canopy in spring"
+credit = "Famartin, CC BY-SA 4.0, cropped"
+source = "https://commons.wikimedia.org/wiki/File:2021-04-27_18_16_13_View_up_into_the_canopy_of_a_White_Oak_leafing_out_during_spring_in_the_Franklin_Glen_section_of_Chantilly,_Fairfax_County,_Virginia.jpg"

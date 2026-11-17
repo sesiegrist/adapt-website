@@ -1,10 +1,31 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero-photo">
-  {% if config.extra.hero_image %}
+  {% if config.extra.slides %}
+  <div class="slideshow" id="slideshow">
+    {% for s in config.extra.slides %}
+    <figure class="slide{% if loop.first %} on{% endif %}">
+      <img src="{{ s.image }}" alt="{{ s.caption }}" width="1600" height="700"{% if not loop.first %} loading="lazy"{% endif %}>
+      <figcaption>{{ s.caption }}<span class="credit">Photo: {{ s.credit }}</span></figcaption>
+    </figure>
+    {% endfor %}
+    <div class="dots" role="tablist" aria-label="Choose photograph">
+      {% for s in config.extra.slides %}<button type="button" aria-label="Photograph {{ loop.index }}"{% if loop.first %} class="on"{% endif %}></button>{% endfor %}
+    </div>
+  </div>
+  <script>
+  (function(){var box=document.getElementById('slideshow');if(!box)return;
+   var slides=box.querySelectorAll('.slide'),dots=box.querySelectorAll('.dots button'),i=0,timer=null,SECONDS=4;
+   function show(n){slides[i].classList.remove('on');dots[i].classList.remove('on');i=(n+slides.length)%slides.length;slides[i].classList.add('on');dots[i].classList.add('on');}
+   function start(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;stop();timer=setInterval(function(){show(i+1)},SECONDS*1000);}
+   function stop(){if(timer){clearInterval(timer);timer=null;}}
+   dots.forEach(function(d,n){d.addEventListener('click',function(){show(n);start();});});
+   box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',start);start();})();
+  </script>
+  {% elif config.extra.hero_image %}
   <img src="{{ config.extra.hero_image }}" alt="" width="1600" height="700">
   {% else %}
-  <div class="ph ph-hero"><span>Photograph goes here: oak canopy, beetle, or Drosophila brain. 1600 × 700.</span></div>
+  <div class="ph ph-hero"><span>Photograph goes here. 1600 × 700.</span></div>
   {% endif %}
 </section>
 
@@ -14,7 +35,7 @@
 </section>
 
 {% set projects = get_section(path="projects/_index.md") %}
-<section class="band">
+<section class="band band-grey">
   <div class="band-head"><h2>Research themes</h2><a href="{{ projects.path }}">All themes →</a></div>
   <div class="tiles">
     {% for p in projects.pages %}
@@ -25,7 +46,7 @@
     </a>
     {% endfor %}
     <a class="tile tile-call" href="/opportunities/stimulus/">
-      <div class="ph ph-tile ph-green"><span>Open call</span></div>
+      <img src="/images/tiles/open-call.jpg" alt="A seedling emerging from the soil" loading="lazy">
       <h3>Four more projects, chosen by open competition</h3>
       <p>Proposals from any College laboratory. Call opens autumn 2027.</p>
     </a>
@@ -33,17 +54,18 @@
 </section>
 
 {% set opps = get_section(path="opportunities/_index.md") %}
-<section class="band band-grey">
+<section class="band">
   <div class="band-head"><h2>Opportunities</h2><a href="{{ opps.path }}">All opportunities →</a></div>
   <ul class="opp-strip">
-    {% for p in opps.pages %}
+    {% for slug in config.extra.home_opportunities %}
+    {% set p = get_page(path="opportunities/" ~ slug ~ ".md") %}
     <li><a href="{{ p.path }}"><strong>{{ p.title }}</strong>{% if p.description %}<span>{{ p.description }}</span>{% endif %}</a></li>
     {% endfor %}
   </ul>
 </section>
 
 {% set news = get_section(path="news/_index.md") %}
-<section class="band">
+<section class="band band-grey">
   <div class="band-head"><h2>News and events</h2>{% if news.pages | length > 0 %}<a href="{{ news.path }}">All news →</a>{% endif %}</div>
   {% if news.pages | length > 0 %}
   {% set pages = news.pages | slice(end=3) %}

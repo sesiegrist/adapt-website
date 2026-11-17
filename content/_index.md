@@ -3,6 +3,6 @@ title = "Overview"
 template = "index.html"
 +++
 
-A cell population, a social group and a forest stand each occupy a stable state. When the environment pushes on them, each either recovers or shifts to a new state. A system fails from below when its units lose the capacity to respond. It fails from within when the units stop constraining each other. It fails from above when the signal that coordinates them stops arriving. ADAPT asks which of these gives way when a system fails, and whether the failure looks the same at every scale.
+A cell population, a social group, and a forest stand each maintain a stable state. Until they don't. Some recover. Others change and never return to what they once were. The outcome decides everything: health or disease, forest or field. What determines whether a living system holds together, breaks apart, or rebuilds? Do the same rules apply across scales, and could discoveries in cells predict the fate of a forest? These questions are being asked by scientists who rarely share hallways.
 
-ADAPT is a research initiative of the College of Arts and Sciences at the University of Virginia. It funds new teams that cross Biology, Environmental Sciences and Psychology, supports the postdoctoral and graduate researchers who carry the work, and builds a community of scientists at UVA and beyond who share the question.
+ADAPT is a research initiative in the College of Arts and Sciences at the University of Virginia. The initiative funds new collaborations across the College, where undergraduates, graduate students, postdoctoral researchers, and faculty work side by side to find answers to what holds living systems together.
