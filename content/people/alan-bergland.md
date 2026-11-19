@@ -1,6 +1,6 @@
 +++
 title = "Alan Bergland"
-weight = 1
+weight = 3
 
 [extra]
 group = "Affiliated faculty"

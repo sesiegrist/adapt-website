@@ -6,6 +6,8 @@ description = "From the genes of individual trees to the carbon balance of a for
 [extra]
 lead = "Meghan Blumstein"
 image = "/images/tiles/oak.jpg"
+figure = "/images/projects/oak-scales.png"
+figure_alt = "The oak project across three scales: individual organisms, then communities and populations, then ecosystems, with remote sensing linking stand-level measurements to the eastern forest."
 +++
 
 <!-- TITLE AND FACULTY NAMES TO BE CONFIRMED WITH THE OAK GROUP BEFORE PUBLISHING -->

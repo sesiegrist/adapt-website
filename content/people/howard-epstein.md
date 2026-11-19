@@ -1,9 +1,10 @@
 +++
 title = "Howard Epstein"
-weight = 5
+weight = 1
 
 [extra]
-group = "Steering Committee"
+group = "Co-Directors"
+adapt_role = "Co-Director"
 role = "Professor"
 department = "Environmental Sciences"
 initials = "HE"

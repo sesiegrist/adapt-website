@@ -1,5 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
+{% if config.extra.home_call and config.extra.home_call.show %}
+{% set call = config.extra.home_call %}
+<aside class="call-bubble">
+  <div class="call-text">
+    {% if call.eyebrow %}<span class="call-eyebrow">{{ call.eyebrow }}</span>{% endif %}
+    <h2>{{ call.title }}</h2>
+    <p>{{ call.text }}</p>
+  </div>
+  <a class="call-link" href="{{ call.link }}">{{ call.link_text }} →</a>
+</aside>
+{% endif %}
+
 <section class="hero-photo">
   {% if config.extra.slides %}
   <div class="slideshow" id="slideshow">
@@ -46,7 +58,7 @@
     </a>
     {% endfor %}
     <a class="tile tile-call" href="/opportunities/stimulus/">
-      <img src="/images/tiles/open-call.jpg" alt="A seedling emerging from the soil" loading="lazy">
+      <img src="/images/tiles/open-call.jpg" alt="A tight cluster of mushrooms competing for the same patch of bark" loading="lazy">
       <h3>Four more projects, chosen by open competition</h3>
       <p>Proposals from any College laboratory. Call opens autumn 2027.</p>
     </a>

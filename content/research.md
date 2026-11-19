@@ -4,6 +4,8 @@ description = "Four themes, one question: how does life respond to a changing wo
 template = "page.html"
 
 [extra]
+# "top" puts the figure above the title, "bottom" puts it after the four themes.
+figure_position = "bottom"
 figure = "/images/research/adapt-model.png"
 figure_alt = "The ADAPT model: nested biological scales from molecules to ecosystems, shaped by environmental influences. A system in dynamic stability can be pushed into dysregulation and then either restored or collapse."
 +++

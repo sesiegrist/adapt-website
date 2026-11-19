@@ -1,6 +1,6 @@
 +++
 title = "Meghan Blumstein"
-weight = 2
+weight = 4
 
 [extra]
 group = "Affiliated faculty"
@@ -9,7 +9,7 @@ department = "Environmental Sciences"
 initials = "MB"
 website = ""
 email = ""
-# photo = "images/people/meghan-blumstein.jpg"
+photo = "images/people/meghan-blumstein.jpg"
 +++
 
 <!-- SHORT BIO TO BE ADDED -->

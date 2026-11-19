@@ -30,6 +30,7 @@ draft_banner = true
 hero_image = "/images/hero-placeholder.jpg"
 # The three opportunities shown on the home page, in this order (file names in content/opportunities, without .md).
 home_opportunities = ["seed", "stimulus", "postdoctoral"]
+
 # Main navigation (order matters)
 menu = [
   { name = "Overview",      url = "/" },
@@ -56,9 +57,9 @@ source = "https://commons.wikimedia.org/wiki/File:Autumn_along_the_Frazer_tundra
 
 [[extra.slides]]
 image = "/images/slides/cells.jpg"
-caption = "Cells: ovaries of the fruit fly Drosophila under the microscope"
-credit = "Saheli Roy, CC BY-SA 4.0, cropped"
-source = "https://commons.wikimedia.org/wiki/File:Flowers_from_a_fever_dream,_or_a_fly%E2%80%99s_bursting_ovaries%3F.jpg"
+caption = "Cells: insulin-producing neurons in the brain of a Drosophila larva"
+credit = "Siegrist Lab, University of Virginia"
+source = ""
 
 [[extra.slides]]
 image = "/images/slides/beetle.jpg"
@@ -73,13 +74,24 @@ credit = "Nastacia Goodwin, CC BY-SA 4.0, background extended"
 source = "https://commons.wikimedia.org/wiki/File:Prairie_Vole_Nastacia_Goodwin_CC_BY-SA.png"
 
 [[extra.slides]]
-image = "/images/slides/flower.jpg"
-caption = "A plant: American bellflower, Campanula americana"
-credit = "aspidoscelis, CC0, cropped"
-source = "https://commons.wikimedia.org/wiki/File:Campanula_americana.jpg"
+image = "/images/slides/mushrooms.jpg"
+caption = "Fungi: small caps on a fallen branch"
+credit = "Sarah Siegrist"
+source = ""
 
 [[extra.slides]]
 image = "/images/slides/oak.jpg"
 caption = "A forest: looking up into a white oak canopy in spring"
 credit = "Famartin, CC BY-SA 4.0, cropped"
 source = "https://commons.wikimedia.org/wiki/File:2021-04-27_18_16_13_View_up_into_the_canopy_of_a_White_Oak_leafing_out_during_spring_in_the_Franklin_Glen_section_of_Chantilly,_Fairfax_County,_Virginia.jpg"
+
+# The green call-out on the home page, under the opening statement.
+# Set show = false to take it down. Change the words here, not in the template.
+# (This block must stay at the end of the file.)
+[extra.home_call]
+show = true
+eyebrow = "Now recruiting"
+title = "Postdoctoral fellowships"
+text = "Team science, with you at the center. Lead a research project with two years of guaranteed funding, a faculty team mentoring you, and graduate and undergraduate researchers to train. Two positions open."
+link = "/opportunities/postdoctoral/"
+link_text = "About the fellowships"

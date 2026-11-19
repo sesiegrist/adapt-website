@@ -9,7 +9,7 @@ department = "Environmental Sciences"
 initials = "KH"
 website = ""
 email = ""
-# photo = "images/people/kyle-haynes.jpg"
+photo = "images/people/kyle-haynes.jpg"
 +++
 
 <!-- SHORT BIO TO BE ADDED -->

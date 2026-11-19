@@ -1,6 +1,6 @@
 // ADAPT site stylesheet.
 // The palette lives in :root. To switch to a dark theme, swap the six
-// colour values (the reference S2IL site uses bg #14181d, fg #e6e9ed,
+// color values (the reference S2IL site uses bg #14181d, fg #e6e9ed,
 // muted #9aa5b1, accent #6aa8ec, surface #1d232b, border #2e3640).
 $max-width: 1040px;
 
@@ -11,7 +11,7 @@ $max-width: 1040px;
   --fg: #1F3A2E;
   --muted: #5E6B62;
   --accent: #1F4D3A;      /* deep green: headings, buttons, links */
-  --lime: #E6B422;        /* second colour: header rule, outlines */
+  --lime: #E6B422;        /* second color: header rule, outlines */
   --lime-light: #C9DE45;
   --ink: #1F3A2E;
   --surface: #F2EFE4;     /* band */
@@ -55,7 +55,9 @@ h2 { margin-top: 2.2rem; border-bottom: 1px solid var(--border); padding-bottom:
      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1.25rem; color: #4E8A22; }
 
 .container { max-width: $max-width; margin: 0 auto; padding-inline: 1rem; }
-.prose { max-width: 720px;
+/* Text on the inner pages runs to the same width as the home page statement,
+   i.e. the full .container width. Put a number back here to narrow it again. */
+.prose { max-width: none;
   img { max-width: 100%; height: auto; display: block; margin: 1.25rem 0; border-radius: 6px; border: 1px solid var(--border); } }
 .muted { color: var(--muted); }
 
@@ -102,6 +104,37 @@ h2 { margin-top: 2.2rem; border-bottom: 1px solid var(--border); padding-bottom:
 .statement { margin: 0 0 3rem;
   h1 { font-size: 2.4rem; letter-spacing: -.01em; margin: 0 0 1rem; color: #4E8A22; }  /* deep green from the end of the ADAPT letter gradient */
   .statement-text p { font-size: 1.2rem; line-height: 1.55; color: var(--fg); } }
+/* Home page call-out. Words live in config.toml under [extra.home_call]. */
+/* Dark grey with a faint green cast, so it belongs to the green-and-gold scheme
+   rather than reading as plain charcoal. The gold button carries the eye.
+   Lighter or darker, keeping white and cream text legible on all of them:
+     #23302B  near-black     #2F3A34  a touch lighter
+     #3A443E  current        #4A534D  mid grey, the lightest that still works */
+$call-bg: #3A443E;
+/* Gold rule down the left edge only, picking up the gold rule under the header.
+   Box-sizing is border-box site-wide, so it does not widen the block. */
+.call-bubble { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+  background: $call-bg; color: #fff; border-radius: 10px; border-left: 5px solid var(--lime);
+  padding: .85rem 1.15rem; margin: 0 0 1.25rem;
+  .call-eyebrow { display: block; color: var(--lime); font-weight: 700; font-size: .7rem;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2rem; }
+  /* The site-wide h2 rule puts a pale border under every h2; inside this block it
+     reads as a white line. At width:100% it overhung the wrapped text by 38px
+     (measured off a screenshot), so it is pulled back by that much to finish level
+     with the last words of both lines. In pixels so it can be nudged one at a
+     time: raise the 36px to shorten the line, lower it to extend the line.
+     The inset is tied to THIS wording: change the text and the overhang changes
+     with it. `border: 0` removes the line altogether. */
+  h2 { color: #fff; font-size: 1.1rem; margin: 0 0 .2rem; width: calc(100% - 30px); }
+  /* No character cap: the text fills the space left by the button, which puts the
+     current wording on two lines. A cap here (e.g. 70ch) forces a third line. */
+  p { margin: 0; color: #E8EAE4; font-size: .9rem; line-height: 1.45; max-width: none; }
+  .call-link { flex: none; background: var(--lime); color: #23302B; font-weight: 700; font-size: .88rem;
+    padding: .5rem .95rem; border-radius: 7px; white-space: nowrap;
+    &:hover { text-decoration: none; filter: brightness(1.08); } } }
+@media (max-width: 760px) {
+  .call-bubble { flex-direction: column; align-items: flex-start; gap: .85rem; padding: 1rem 1.1rem; }
+}
 .band { padding: 2.25rem 0; }   /* no divider lines between the home page sections */
 .band-grey { background: var(--surface); margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); border-top: 0; }
 .band-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem;
@@ -124,10 +157,12 @@ h2 { margin-top: 2.2rem; border-bottom: 1px solid var(--border); padding-bottom:
 .ph-green { background: var(--accent); color: #fff; font-weight: 700; font-size: 1.1rem; }
 .ph-person { aspect-ratio: 1; font-size: 2rem; font-weight: 700; color: var(--accent); }
 
-/* A page that opens with a figure (Research): one centred column, so the figure and the text share the same left and right edges */
-.prose-figure { max-width: 680px; margin-inline: auto; }
+/* A page that opens with a figure (Research): one centered column, so the figure and the text share the same left and right edges */
+.prose-figure { max-width: none; margin-inline: auto; }
 .prose-figure h1 { color: var(--fg); }   /* TRIAL: "Research interests" in the near-black of the paragraphs; other page titles are still light green */
 .prose .page-figure { display: block; width: 100%; height: auto; margin: 0 0 3.5rem; border: 0; border-radius: 0; }
+/* Same figure set below the text instead of above it (figure_position = "bottom"). */
+.prose .page-figure-bottom { margin: 3rem 0 0; }
 
 /* People */
 .page-head { margin-bottom: 1.5rem; h1 { font-size: 2.2rem; margin: 0 0 .5rem; } }
@@ -136,11 +171,18 @@ h2 { margin-top: 2.2rem; border-bottom: 1px solid var(--border); padding-bottom:
   li { padding: .45rem 0; font-size: 1.15rem; }
   a { color: var(--title); font-weight: 700; }
   .dept { margin-left: .9rem; color: var(--muted); font-size: 1rem; font-weight: 400; } }
-.people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.5rem 1.25rem; }
+/* Four people across on a full-width screen: twelve people fall into three even rows.
+   Change the 4 below to 3 for a larger portrait and four rows. */
+.people-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem 1.25rem; }
+@media (max-width: 900px) { .people-grid { grid-template-columns: repeat(3, 1fr); } }
 .person-card { display: block; color: inherit; &:hover { text-decoration: none; h3 { text-decoration: underline; } }
   img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
   h3 { margin: .7rem 0 .15rem; font-size: 1.15rem; color: var(--title); }
+  .adapt-role { display: block; font-size: .9rem; font-weight: 700; color: var(--accent); }
   .dept { display: block; font-size: .9rem; color: var(--muted); } }
+/* "Co-Director, ADAPT" on a person's own page */
+.adapt-role { color: var(--accent); font-weight: 700; margin: 0 0 .15rem; }
+.person-page .role { margin-top: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lead { font-size: 1.2rem; color: var(--title); margin-top: 0; }
 

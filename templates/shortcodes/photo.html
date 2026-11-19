@@ -1,0 +1,8 @@
+{# Decorative photograph that sits beside the text, which wraps around it.
+   Use in any .md file, e.g.
+     {{ photo(src="/images/decor/mushroom-moss.jpg", alt="Two mushrooms in moss", side="right") }}
+   side is "right" (default) or "left". caption is optional. #}
+<figure class="side-photo side-{{ side | default(value='right') }}">
+  <img src="{{ src }}" alt="{{ alt | default(value='') }}" loading="lazy" decoding="async">
+  {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+</figure>

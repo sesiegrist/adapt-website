@@ -1,6 +1,6 @@
 +++
 title = "Sarah Siegrist"
-weight = 8
+weight = 10
 
 [extra]
 group = "Steering Committee"
@@ -9,7 +9,7 @@ department = "Biology"
 initials = "SS"
 website = "https://siegristlab.org"
 email = ""
-# photo = "images/people/sarah-siegrist.jpg"
+photo = "images/people/sarah-siegrist.jpg"
 +++
 
 <!-- SHORT BIO TO BE ADDED -->

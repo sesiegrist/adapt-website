@@ -1,9 +1,10 @@
 +++
 title = "Laura Galloway"
-weight = 6
+weight = 2
 
 [extra]
-group = "Steering Committee"
+group = "Co-Directors"
+adapt_role = "Co-Director"
 role = "Commonwealth Professor"
 department = "Biology"
 initials = "LG"

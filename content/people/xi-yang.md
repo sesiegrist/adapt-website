@@ -1,6 +1,6 @@
 +++
 title = "Xi Yang"
-weight = 9
+weight = 12
 
 [extra]
 group = "Affiliated faculty"
@@ -9,7 +9,7 @@ department = "Environmental Sciences"
 initials = "XY"
 website = ""
 email = ""
-# photo = "images/people/xi-yang.jpg"
+photo = "images/people/xi-yang.jpg"
 +++
 
 <!-- SHORT BIO TO BE ADDED -->

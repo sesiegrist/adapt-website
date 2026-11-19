@@ -7,6 +7,7 @@
     {% if p.extra.photo %}<img src="{{ get_url(path=p.extra.photo) | replace(from=config.base_url, to='') }}" alt="{{ p.title }}" loading="lazy" decoding="async">
     {% else %}<div class="ph ph-person"><span>{{ p.extra.initials | default(value="") }}</span></div>{% endif %}
     <h3>{{ p.title }}</h3>
+    {% if p.extra.adapt_role %}<span class="adapt-role">{{ p.extra.adapt_role }}</span>{% endif %}
     {% if p.extra.department %}<span class="dept">{{ p.extra.department }}</span>{% endif %}
   </a>
   {% endfor %}
