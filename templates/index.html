@@ -25,18 +25,19 @@
       <figcaption>{{ s.caption | markdown(inline=true) | safe }}{% if s.credit %}<span class="credit">Photo: {{ s.credit }}</span>{% endif %}</figcaption>
     </figure>
     {% endfor %}
-    <div class="dots" role="tablist" aria-label="Choose photograph">
-      {% for s in slides %}<button type="button" aria-label="Photograph {{ loop.index }}"{% if loop.first %} class="on"{% endif %}></button>{% endfor %}
+    <div class="dots" role="group" aria-label="Choose photograph">
+      {% for s in slides %}<button type="button" aria-label="Photograph {{ loop.index }}"{% if loop.first %} class="on" aria-current="true"{% endif %}></button>{% endfor %}<button type="button" class="pause" aria-label="Pause slideshow">&#10074;&#10074;</button>
     </div>
   </div>
   <script>
   (function(){var box=document.getElementById('slideshow');if(!box)return;
-   var slides=box.querySelectorAll('.slide'),dots=box.querySelectorAll('.dots button'),i=0,timer=null,SECONDS=4;
-   function show(n){slides[i].classList.remove('on');dots[i].classList.remove('on');i=(n+slides.length)%slides.length;slides[i].classList.add('on');dots[i].classList.add('on');}
-   function start(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;stop();timer=setInterval(function(){show(i+1)},SECONDS*1000);}
+   var slides=box.querySelectorAll('.slide'),dots=box.querySelectorAll('.dots button:not(.pause)'),pb=box.querySelector('.dots .pause'),paused=false,i=0,timer=null,SECONDS=4;
+   function show(n){slides[i].classList.remove('on');dots[i].classList.remove('on');i=(n+slides.length)%slides.length;slides[i].classList.add('on');dots[i].classList.add('on');dots.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
+   function start(){if(paused||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;stop();timer=setInterval(function(){show(i+1)},SECONDS*1000);}
    function stop(){if(timer){clearInterval(timer);timer=null;}}
    dots.forEach(function(d,n){d.addEventListener('click',function(){show(n);start();});});
-   box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',start);start();})();
+   if(pb){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){pb.hidden=true;}pb.addEventListener('click',function(){paused=!paused;if(paused){stop();pb.innerHTML='&#9654;';pb.setAttribute('aria-label','Play slideshow');}else{pb.innerHTML='&#10074;&#10074;';pb.setAttribute('aria-label','Pause slideshow');start();}});}
+   box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',start);box.addEventListener('focusin',stop);box.addEventListener('focusout',start);start();})();
   </script>
   {% elif config.extra.hero_image %}
   <img src="{{ config.extra.hero_image }}" alt="" width="1600" height="700">

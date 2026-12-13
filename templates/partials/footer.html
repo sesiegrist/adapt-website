@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="container footer-row">
     <div class="footer-text">
-    <p>&copy; {{ now() | date(format="%Y") }} {{ config.title }} · {{ config.extra.school }} · {{ config.extra.institution }}</p>
+    <p>{{ config.title }} · {{ config.extra.school }} · {{ config.extra.institution }}</p>
     {% set home = get_section(path="_index.md") %}
     {% if home.extra.social %}
     <p class="footer-social">Follow ADAPT on {% for s in home.extra.social %}<a href="{{ s.url }}" target="_blank" rel="me noopener">{{ s.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
@@ -13,5 +13,8 @@
       <p class="footer-aoe">Areas of Excellence</p>
     </div>
     {% endif %}
+  </div>
+  <div class="container footer-legal-row">
+    <p class="footer-legal">&copy; {{ now() | date(format="%Y") }} By the Rector and Visitors of the University of Virginia · <a href="https://accessibility.virginia.edu">Accessibility</a> · <a href="https://reportabarrier.virginia.edu">Report a barrier</a> · <a href="https://www.virginia.edu/siteinfo/privacy">Privacy</a></p>
   </div>
 </footer>
