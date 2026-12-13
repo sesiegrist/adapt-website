@@ -1,5 +1,17 @@
 <footer class="site-footer">
-  <div class="container">
+  <div class="container footer-row">
+    <div class="footer-text">
     <p>&copy; {{ now() | date(format="%Y") }} {{ config.title }} · {{ config.extra.school }} · {{ config.extra.institution }}</p>
+    {% set home = get_section(path="_index.md") %}
+    {% if home.extra.social %}
+    <p class="footer-social">Follow ADAPT on {% for s in home.extra.social %}<a href="{{ s.url }}" target="_blank" rel="me noopener">{{ s.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    {% endif %}
+    </div>
+    {% if home.extra.school_logo %}
+    <div class="footer-school">
+      <a href="{{ home.extra.school_logo.url }}"><img src="{{ home.extra.school_logo.image }}" alt="{{ home.extra.school_logo.alt }}" width="1344" height="90"></a>
+      <p class="footer-aoe">Areas of Excellence</p>
+    </div>
+    {% endif %}
   </div>
 </footer>

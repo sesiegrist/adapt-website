@@ -30,19 +30,33 @@
   {% include "partials/footer.html" %}
   {% endif %}
   {% if config.mode == "serve" %}
+  <div class="scheme-spacer" aria-hidden="true"></div>
   <div class="scheme-bar" aria-hidden="true">
-    <div class="row" id="title-row"><span>Title color</span><button data-c="#2F5D3A" title="Forest green #2F5D3A"><i class="sw" style="background:#2F5D3A"></i>A</button><button data-c="#4E8A22" title="Logo green (the T) #4E8A22"><i class="sw" style="background:#4E8A22"></i>B</button><button data-c="#2E5F7E" title="Slate blue #2E5F7E"><i class="sw" style="background:#2E5F7E"></i>C</button><button data-c="#85610A" title="Bronze #85610A"><i class="sw" style="background:#85610A"></i>D</button><button data-c="#9A4A1F" title="Rust #9A4A1F"><i class="sw" style="background:#9A4A1F"></i>E</button></div>
-    <div class="row" id="scheme-row"><span>Color scheme</span><button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="4">4</button></div>
+    <div class="row" id="title-row"><span>Titles and links</span><button data-c="#2F5D3A" title="Forest green #2F5D3A. The site used this until 12 Dec 2026."><i class="sw" style="background:#2F5D3A"></i>Forest green</button><button data-c="#4E8A22" title="Light green #4E8A22, the green of the page headings."><i class="sw" style="background:#4E8A22"></i>Light green</button><button data-c="#2E5F7E" title="Slate blue #2E5F7E."><i class="sw" style="background:#2E5F7E"></i>Slate blue</button><button data-c="#85610A" title="Bronze #85610A."><i class="sw" style="background:#85610A"></i>Bronze</button><button data-c="#6B4E08" title="Dark bronze #6B4E08. Added 10 Dec 2026 as a relative of Bronze."><i class="sw" style="background:#6B4E08"></i>Dark bronze</button><button data-c="#7A5F2A" title="Antique bronze #7A5F2A. Added 10 Dec 2026 as a relative of Bronze."><i class="sw" style="background:#7A5F2A"></i>Antique bronze</button><button data-c="#8F5522" title="Copper bronze #8F5522. Added 10 Dec 2026 as a relative of Bronze."><i class="sw" style="background:#8F5522"></i>Copper bronze</button><button data-c="#6E6318" title="Olive bronze #6E6318. Added 10 Dec 2026 as a relative of Bronze."><i class="sw" style="background:#6E6318"></i>Olive bronze</button><button data-c="#75512F" title="Umber #75512F. Added 10 Dec 2026 as a relative of Bronze."><i class="sw" style="background:#75512F"></i>Umber</button><button data-c="#9A4A1F" title="Rust #9A4A1F. This is what the site uses now."><i class="sw" style="background:#9A4A1F"></i>Rust</button></div>
+    <div class="row" id="second-row"><span>Second color</span><button data-s="gold" data-c="#E6B422" data-d="#E6B422" data-o="" title="Gold #E6B422. The site used this until 12 Dec 2026."><i class="sw" style="background:#E6B422"></i>Gold</button><button data-s="straw" data-c="#D4B95E" data-d="#D4B95E" data-o="" title="Soft gold #D4B95E. A quieter, less yellow gold."><i class="sw" style="background:#D4B95E"></i>Soft gold</button><button data-s="orange" data-c="#E57200" data-d="#F5A04A" data-o="#111111" title="UVA orange #E57200. The orange in the College logo."><i class="sw" style="background:#E57200"></i>Orange</button><button data-s="navy" data-c="#232D4B" data-d="#B7C2E0" data-o="#ffffff" title="UVA navy #232D4B. The navy in the College logo."><i class="sw" style="background:#232D4B"></i>Navy</button><button data-s="leaf" data-c="#8DC63F" data-d="#8DC63F" data-o="" title="Light green #8DC63F. Green only, no second hue."><i class="sw" style="background:#8DC63F"></i>Light green</button><button data-s="rust" data-c="#B8572E" data-d="#EDA88A" data-o="#ffffff" title="Rust #B8572E."><i class="sw" style="background:#B8572E"></i>Rust</button><button data-s="slate" data-c="#3B6E8F" data-d="#A9CBE0" data-o="#ffffff" title="Slate blue #3B6E8F."><i class="sw" style="background:#3B6E8F"></i>Slate</button><button data-s="lightgray" data-c="#B9B7AC" data-d="#C9C7BC" data-o="" title="Light gray #B9B7AC. A pale, slightly warm gray."><i class="sw" style="background:#B9B7AC"></i>Light gray</button><button data-s="gray" data-c="#6F7772" data-d="#C3C9C4" data-o="#ffffff" title="Gray #6F7772. A mid gray with a faint green cast. This is what the site uses now."><i class="sw" style="background:#6F7772"></i>Gray</button><button data-s="charcoal" data-c="#3A443E" data-d="#D3D8D3" data-o="#ffffff" title="Charcoal #3A443E. The dark gray of the call-out box."><i class="sw" style="background:#3A443E"></i>Charcoal</button></div>
+    <div class="row toggle-row"><button id="scheme-reset" title="Put both rows back to what the live site uses: forest green and gold.">Site colors</button><button id="scheme-toggle">Hide</button></div>
   </div>
   <script>
-  (function(){var h=document.documentElement,sr=document.getElementById('scheme-row'),tr=document.getElementById('title-row');
-   function setT(t){if(t==='4'){h.removeAttribute('data-theme')}else{h.setAttribute('data-theme',t)}localStorage.setItem('adapt-theme',t);
-     sr.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)})}
-   function setC(c){h.style.setProperty('--title',c);localStorage.setItem('adapt-title',c);
+  /* Preview only. Two rows, and each row changes one thing.
+     Titles and links: the color of links, small titles and the bold line under a page title (--title).
+     Second color: the lines and the call-out's label and button (--lime, --lime-dk, --on-lime).
+     The older "Color scheme 1 to 4" row was removed on 9 Dec 2026: one click on it changed the background, the text and the second color together. */
+  (function(){var h=document.documentElement,bar=document.querySelector('.scheme-bar'),tr=document.getElementById('title-row'),xr=document.getElementById('second-row'),tg=document.getElementById('scheme-toggle'),rs=document.getElementById('scheme-reset'),T0='#9A4A1F',S0='gray';
+   h.removeAttribute('data-theme');localStorage.removeItem('adapt-theme');
+   function setS(s){var b=xr.querySelector('button[data-s="'+s+'"]')||xr.querySelector('button[data-s="'+S0+'"]');
+     h.style.setProperty('--lime',b.dataset.c);h.style.setProperty('--lime-dk',b.dataset.d);
+     if(b.dataset.o){h.style.setProperty('--on-lime',b.dataset.o)}else{h.style.removeProperty('--on-lime')}
+     localStorage.setItem('adapt-second',b.dataset.s);
+     xr.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})}
+   function setC(c){var ok=false;tr.querySelectorAll('button').forEach(function(b){if(b.dataset.c===c)ok=true});if(!ok)c=T0;
+     h.style.setProperty('--title',c);localStorage.setItem('adapt-title',c);
      tr.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.c===c)})}
-   setT(localStorage.getItem('adapt-theme')||'4');setC(localStorage.getItem('adapt-title')||'#2F5D3A');
-   sr.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setT(b.dataset.t)});
-   tr.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setC(b.dataset.c)});})();
+   function setM(m){bar.classList.toggle('min',m);tg.textContent=m?'Colors':'Hide';localStorage.setItem('adapt-min',m?'1':'0')}
+   setC(localStorage.getItem('adapt-title')||T0);setS(localStorage.getItem('adapt-second')||S0);setM(localStorage.getItem('adapt-min')==='1');
+   tr.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setC(b.dataset.c)});
+   xr.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setS(b.dataset.s)});
+   rs.addEventListener('click',function(){setC(T0);setS(S0)});
+   tg.addEventListener('click',function(){setM(!bar.classList.contains('min'))});})();
   </script>
   {% endif %}
 </body>

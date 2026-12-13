@@ -1,14 +1,65 @@
 {% extends "base.html" %}
 {% block content %}
-<article class="prose{% if page.extra.figure %} prose-figure{% endif %}">
-  {# figure_position in the page's front matter: "top" (default) or "bottom" #}
+{% set figpos0 = page.extra.figure_position | default(value="top") %}
+<article class="prose{% if page.extra.figure and figpos0 != "side" and figpos0 != "wrap" %} prose-figure{% endif %}">
+  {# figure_position in the page's front matter: "top" (default), "side", "wrap" or "bottom" #}
   {% set figpos = page.extra.figure_position | default(value="top") %}
-  {% if page.extra.figure and figpos == "top" %}<img class="page-figure" src="{{ page.extra.figure }}" alt="{{ page.extra.figure_alt | default(value='') }}" width="1600" height="1042">{% endif %}
+  {# A top figure may carry a caption and a credit (figure_caption, figure_credit). Its size is 1600 x 1042 unless figure_width and figure_height say otherwise. #}
+  {% if page.extra.figure and figpos == "top" %}
+  {% if page.extra.figure_caption %}<figure class="page-figure-wrap">{% endif %}
+  <img class="page-figure" src="{{ page.extra.figure }}" alt="{{ page.extra.figure_alt | default(value='') }}" width="{{ page.extra.figure_width | default(value=1600) }}" height="{{ page.extra.figure_height | default(value=1042) }}">
+  {% if page.extra.figure_caption %}<figcaption>{{ page.extra.figure_caption | markdown(inline=true) | safe }}{% if page.extra.figure_credit %}<span class="credit">Photo: {{ page.extra.figure_credit }}</span>{% endif %}</figcaption></figure>{% endif %}
+  {% endif %}
   {% if page.ancestors | length > 1 %}{% set parent = get_section(path=page.ancestors | last) %}<p class="breadcrumb"><a href="{{ parent.path }}">← {{ parent.title }}</a></p>{% endif %}
   <h1>{{ page.title }}</h1>
   {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
-  {% if page.extra.lead %}<p class="muted"><strong>Project lead:</strong> {{ page.extra.lead }}</p>{% endif %}
+  {# In the two-column layout the Faculty line moves into the left column, so the photograph starts level with it. #}
+  {% set wrap = page.extra.figure and figpos == "wrap" %}
+  {% set side = page.extra.figure and figpos == "side" or wrap %}
+  {% if not side %}
+  {% if page.extra.team %}<p class="muted"><strong>Faculty:</strong> {{ page.extra.team | join(sep=", ") }}</p>
+  {% elif page.extra.lead %}<p class="muted"><strong>Project lead:</strong> {{ page.extra.lead }}</p>{% endif %}
+  {% endif %}
+  {# figure_position = "side": two columns, the text on the left and a photograph with its caption on the right. On a phone the photograph goes under the text. #}
+  {# figure_position = "wrap": a smaller photograph at the right, level with the Faculty line. The text runs beside it and then under it. #}
+  {% if wrap %}
+  <div class="wrap-figure-block">
+    <figure class="page-figure-wrap wrap">
+      <img class="page-figure" src="{{ page.extra.figure }}" alt="{{ page.extra.figure_alt | default(value='') }}" width="{{ page.extra.figure_width | default(value=1600) }}" height="{{ page.extra.figure_height | default(value=1042) }}">
+      {% if page.extra.figure_caption %}<figcaption>{{ page.extra.figure_caption | markdown(inline=true) | safe }}{% if page.extra.figure_credit %}<span class="credit">Photo: {{ page.extra.figure_credit }}</span>{% endif %}</figcaption>{% endif %}
+    </figure>
+    {% if page.extra.team %}<p class="muted"><strong>Faculty:</strong> {{ page.extra.team | join(sep=", ") }}</p>{% endif %}
+    {{ page.content | safe }}
+  </div>
+  {% elif page.extra.figure and figpos == "side" %}
+  <div class="side-figure">
+    <div class="side-text">
+      {% if page.extra.team %}<p class="muted"><strong>Faculty:</strong> {{ page.extra.team | join(sep=", ") }}</p>{% endif %}
+      {{ page.content | safe }}
+    </div>
+    <figure class="page-figure-wrap side">
+      <img class="page-figure" src="{{ page.extra.figure }}" alt="{{ page.extra.figure_alt | default(value='') }}" width="{{ page.extra.figure_width | default(value=1600) }}" height="{{ page.extra.figure_height | default(value=1042) }}">
+      {% if page.extra.figure_caption %}<figcaption>{{ page.extra.figure_caption | markdown(inline=true) | safe }}{% if page.extra.figure_credit %}<span class="credit">Photo: {{ page.extra.figure_credit }}</span>{% endif %}</figcaption>{% endif %}
+    </figure>
+  </div>
+  {% else %}
   {{ page.content | safe }}
-  {% if page.extra.figure and figpos == "bottom" %}<img class="page-figure page-figure-bottom" src="{{ page.extra.figure }}" alt="{{ page.extra.figure_alt | default(value='') }}" width="1600" height="1042">{% endif %}
+  {% endif %}
+  {# A diagram under the text, across the full width (extra.diagram, diagram_alt, diagram_width, diagram_height). Used when the top of the page carries a photograph. #}
+  {% if page.extra.diagram %}<img class="page-figure below" src="{{ page.extra.diagram }}" alt="{{ page.extra.diagram_alt | default(value='') }}" width="{{ page.extra.diagram_width | default(value=1600) }}" height="{{ page.extra.diagram_height | default(value=1042) }}" loading="lazy">{% endif %}
+  {% if page.extra.figure and figpos == "bottom" %}
+  <div class="figure-band">
+    {% if page.extra.figure_title %}<p class="figure-band-title{% if page.extra.figure_key %} spans{% endif %}">{{ page.extra.figure_title }}</p>{% endif %}
+    <div class="figure-band-inner{% if page.extra.figure_key %} has-key{% endif %}">
+      <img class="page-figure" src="{{ page.extra.figure }}" alt="{{ page.extra.figure_alt | default(value='') }}" width="1600" height="1042">
+      {% if page.extra.figure_key %}
+      <div class="figure-key">
+        <dl>{% for k in page.extra.figure_key %}<dt>{{ k.term }}</dt><dd>{{ k.gloss }}</dd>{% endfor %}</dl>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% if page.extra.after_figure %}<div class="after-figure">{{ page.extra.after_figure | markdown | safe }}</div>{% endif %}
+  {% endif %}
 </article>
 {% endblock %}

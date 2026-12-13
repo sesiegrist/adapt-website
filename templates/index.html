@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
-{% if config.extra.home_call and config.extra.home_call.show %}
-{% set call = config.extra.home_call %}
+{# Call-out words live in the front matter of content/_index.md; the block in
+   config.toml is only a fallback. #}
+{% for call in section.extra.home_calls | default(value=[]) %}
+{% if call.show %}
 <aside class="call-bubble">
   <div class="call-text">
     {% if call.eyebrow %}<span class="call-eyebrow">{{ call.eyebrow }}</span>{% endif %}
@@ -11,18 +13,20 @@
   <a class="call-link" href="{{ call.link }}">{{ call.link_text }} →</a>
 </aside>
 {% endif %}
+{% endfor %}
 
 <section class="hero-photo">
-  {% if config.extra.slides %}
+  {% set slides = section.extra.slides | default(value=config.extra.slides) %}
+  {% if slides %}
   <div class="slideshow" id="slideshow">
-    {% for s in config.extra.slides %}
+    {% for s in slides %}
     <figure class="slide{% if loop.first %} on{% endif %}">
-      <img src="{{ s.image }}" alt="{{ s.caption }}" width="1600" height="700"{% if not loop.first %} loading="lazy"{% endif %}>
-      <figcaption>{{ s.caption }}<span class="credit">Photo: {{ s.credit }}</span></figcaption>
+      <img src="{{ s.image }}" alt="{{ s.caption | replace(from='*', to='') }}" width="1600" height="700"{% if not loop.first %} loading="lazy"{% endif %}>
+      <figcaption>{{ s.caption | markdown(inline=true) | safe }}{% if s.credit %}<span class="credit">Photo: {{ s.credit }}</span>{% endif %}</figcaption>
     </figure>
     {% endfor %}
     <div class="dots" role="tablist" aria-label="Choose photograph">
-      {% for s in config.extra.slides %}<button type="button" aria-label="Photograph {{ loop.index }}"{% if loop.first %} class="on"{% endif %}></button>{% endfor %}
+      {% for s in slides %}<button type="button" aria-label="Photograph {{ loop.index }}"{% if loop.first %} class="on"{% endif %}></button>{% endfor %}
     </div>
   </div>
   <script>
@@ -48,7 +52,7 @@
 
 {% set projects = get_section(path="projects/_index.md") %}
 <section class="band band-grey">
-  <div class="band-head"><h2>Research themes</h2><a href="{{ projects.path }}">All themes →</a></div>
+  <div class="band-head"><h2>Current research projects</h2><a href="{{ projects.path }}">All projects →</a></div>
   <div class="tiles">
     {% for p in projects.pages %}
     <a class="tile" href="{{ p.path }}">
@@ -59,8 +63,8 @@
     {% endfor %}
     <a class="tile tile-call" href="/opportunities/stimulus/">
       <img src="/images/tiles/open-call.jpg" alt="A tight cluster of mushrooms competing for the same patch of bark" loading="lazy">
-      <h3>Four more projects, chosen by open competition</h3>
-      <p>Proposals from any College laboratory. Call opens autumn 2027.</p>
+      <h3>Have a question too big for one lab?</h3>
+      <p>Build your team now to compete for a Stimulus award. Calls open Fall 2027.</p>
     </a>
   </div>
 </section>
@@ -71,7 +75,7 @@
   <ul class="opp-strip">
     {% for slug in config.extra.home_opportunities %}
     {% set p = get_page(path="opportunities/" ~ slug ~ ".md") %}
-    <li><a href="{{ p.path }}"><strong>{{ p.title }}</strong>{% if p.description %}<span>{{ p.description }}</span>{% endif %}</a></li>
+    <li><a href="{{ p.path }}"><strong>{{ p.title }}</strong>{% if p.description %}<span>{{ p.description }}</span>{% endif %}{% if p.extra.due %}<span class="due">{{ p.extra.due }}</span>{% endif %}</a></li>
     {% endfor %}
   </ul>
 </section>

@@ -1,5 +1,6 @@
 +++
 title = "Alan Bergland"
+draft = true
 weight = 3
 
 [extra]

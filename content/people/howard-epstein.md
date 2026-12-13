@@ -10,7 +10,7 @@ department = "Environmental Sciences"
 initials = "HE"
 website = ""
 email = ""
-# photo = "images/people/howard-epstein.jpg"
+photo = "images/people/howard-epstein.jpg"
 +++
 
 <!-- SHORT BIO TO BE ADDED -->

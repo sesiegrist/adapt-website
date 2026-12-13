@@ -1,8 +1,10 @@
 <ul class="news-list">
 {% for p in pages %}
   <li>
-    <time datetime="{{ p.date }}">{{ p.date | date(format="%b %d, %Y") }}</time>
-    <a href="{{ p.path }}">{{ p.title }}</a>
+    <time datetime="{{ p.date }}">{% if p.extra.date_label %}{{ p.extra.date_label }}{% else %}{{ p.date | date(format="%b %d, %Y") }}{% endif %}</time>
+    {# A history item has no page of its own, so its title is plain text and not a link.
+       An item with extra.link sends the click on its title straight to that address. #}
+    {% if p.extra.history %}<span class="news-title">{{ p.title }}</span>{% elif p.extra.link %}<a href="{{ p.extra.link }}">{{ p.title }}</a>{% else %}<a href="{{ p.path }}">{{ p.title }}</a>{% endif %}
     {% if p.description %}<p>{{ p.description }}</p>{% endif %}
   </li>
 {% endfor %}

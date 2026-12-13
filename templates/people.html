@@ -1,15 +1,58 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="page-head"><h1>{{ section.title }}</h1><div class="prose">{{ section.content | safe }}</div></section>
-<div class="people-grid">
-  {% for p in section.pages %}
-  <a class="person-card" href="{{ p.path }}">
-    {% if p.extra.photo %}<img src="{{ get_url(path=p.extra.photo) | replace(from=config.base_url, to='') }}" alt="{{ p.title }}" loading="lazy" decoding="async">
-    {% else %}<div class="ph ph-person"><span>{{ p.extra.initials | default(value="") }}</span></div>{% endif %}
-    <h3>{{ p.title }}</h3>
-    {% if p.extra.adapt_role %}<span class="adapt-role">{{ p.extra.adapt_role }}</span>{% endif %}
-    {% if p.extra.department %}<span class="dept">{{ p.extra.department }}</span>{% endif %}
-  </a>
+
+<section class="people-section">
+  <h2>Leadership</h2>
+  {# One row for each group, in the order set by extra.groups in content/people/_index.md: the Co-Directors, then the Steering Committee. #}
+  {% for g in section.extra.groups %}
+  {% set members = section.pages | filter(attribute="extra.group", value=g) %}
+  {% if members %}
+  {% set unlabeled = section.extra.unlabeled_groups | default(value=[]) %}
+  {% if g not in unlabeled %}<h3 class="group-label">{{ g }}</h3>{% endif %}
+  <div class="people-grid people-row">
+    {% for p in members %}
+    <a class="person-card" href="{{ p.path }}">
+      {% if p.extra.photo %}<img src="{{ get_url(path=p.extra.photo) | replace(from=config.base_url, to='') }}" alt="{{ p.title }}" loading="lazy" decoding="async">
+      {% else %}<div class="ph ph-person"><span>{{ p.extra.initials | default(value="") }}</span></div>{% endif %}
+      <h3>{{ p.title }}</h3>
+      {% if p.extra.department %}<span class="dept">{{ p.extra.department }}</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
   {% endfor %}
-</div>
+</section>
+
+{% set projects = get_section(path="projects/_index.md") %}
+{% if projects.pages %}
+<section class="people-section">
+  <h2>Project teams</h2>
+  <ul class="team-list">
+    {% for pr in projects.pages %}
+    <li><a href="{{ pr.path }}">{{ pr.title }}</a>
+      <span>{% if pr.extra.team %}{{ pr.extra.team | join(sep=", ") }}{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if section.extra.fellows_text %}
+<section class="people-section">
+  <h2>Fellows</h2>
+  <p>{{ section.extra.fellows_text }}{% if section.extra.fellows_link %} <a class="join-link" href="{{ section.extra.fellows_link }}">{{ section.extra.fellows_link_label | default(value="More") }} →</a>{% endif %}</p>
+</section>
+{% endif %}
+
+{% set join_email = section.extra.join_email | default(value=config.extra.email) %}
+{% if section.extra.join_label %}
+<section class="people-section">
+  <h2>Join ADAPT</h2>
+  {% if section.extra.join_text %}<p>{{ section.extra.join_text }}</p>{% endif %}
+  <p class="join">
+    {% if join_email %}<a class="join-link" href="mailto:{{ join_email }}?subject={{ section.extra.join_subject | default(value='Join ADAPT') | urlencode }}">{{ section.extra.join_label }} →</a>
+    {% else %}<a class="join-link" href="/contact/">{{ section.extra.join_label }} →</a>{% endif %}
+  </p>
+</section>
+{% endif %}
 {% endblock %}

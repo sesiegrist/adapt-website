@@ -2,10 +2,20 @@
 {% block content %}
 <h1>{{ page.title }}</h1>
 <div class="contact">
-  <div class="prose">{{ page.content | safe }}</div>
+  <div class="prose">{{ page.content | safe }}
+    {% if page.extra.image %}
+    <figure class="contact-figure">
+      <img src="{{ page.extra.image }}" alt="{{ page.extra.image_alt | default(value='') }}" loading="lazy">
+      {% if page.extra.image_caption or page.extra.image_credit %}<figcaption>{{ page.extra.image_caption | default(value='') }}{% if page.extra.image_credit %}<span class="credit">{{ page.extra.image_credit }}</span>{% endif %}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+  </div>
   <address>
     {% for line in page.extra.address %}{% if loop.first %}<strong>{{ line }}</strong>{% else %}{{ line }}{% endif %}<br>{% endfor %}
-    {% if config.extra.email %}<br><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>{% endif %}
+    {% set email = page.extra.email | default(value=config.extra.email) %}
+    {% if email %}<br><a href="mailto:{{ email }}">{{ email }}</a>{% endif %}
+    {% set home = get_section(path="_index.md") %}
+    {% if home.extra.social %}{% for s in home.extra.social %}<br>{{ s.name }}: <a href="{{ s.url }}" target="_blank" rel="me noopener">{{ s.handle }}</a>{% endfor %}{% endif %}
   </address>
 </div>
 {% endblock %}

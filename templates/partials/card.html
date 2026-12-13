@@ -6,4 +6,5 @@
   {% endif %}
   <h3><a href="{{ p.path }}">{{ p.title }}</a></h3>
   {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+  {% if p.extra.due %}<p class="due">{{ p.extra.due }}</p>{% endif %}
 </article>

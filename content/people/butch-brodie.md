@@ -9,7 +9,7 @@ department = "Biology"
 initials = "BB"
 website = ""
 email = ""
-# photo = "images/people/butch-brodie.jpg"
+photo = "images/people/butch-brodie.jpg"
 +++
 
 <!-- SHORT BIO TO BE ADDED -->

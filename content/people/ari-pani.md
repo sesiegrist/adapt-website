@@ -1,5 +1,6 @@
 +++
 title = "Ari Pani"
+draft = true
 weight = 9
 
 [extra]

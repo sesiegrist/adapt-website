@@ -1,6 +1,8 @@
 +++
 title = "ADAPT is launching"
 date = 2026-11-03
+# HIDDEN on 11 December 2026 at Sarah's request: 3 November is only the day the website was started, and the text says the College "has approved" ADAPT, which was not yet true.
+draft = true
 description = "A new College of Arts and Sciences initiative on how life responds to changes in environmental conditions begins in 2027."
 
 [taxonomies]
